@@ -1,0 +1,464 @@
+{
+  "showTitleAndDescription": true,
+  "includeInToolbar": true,
+  "includeInVizSwitcher": true,
+  "showDrilldown": true,
+  "canSetTokens": ["dynamic", "static"],
+  "hasEventHandlers": true,
+  "config": {
+    "name": "Chart.js Multi-Series Chart",
+    "description": "A configurable multi-series chart using fields from Splunk search results",
+    "category": "Custom",
+    "icon": null,
+    "dataContract": {
+      "requiredDataSources": ["primary"],
+      "optionalDataSources": []
+    },
+    "size": {
+      "initialWidth": 400,
+      "initialHeight": 300
+    },
+    "optionsSchema": {
+      "chartStyle": {
+        "type": "string",
+        "default": "bar"
+      },
+      "radarFill": {
+        "type": "boolean",
+        "default": true
+      },
+      "radarMin": {
+        "type": "number"
+      },
+      "radarMax": {
+        "type": "number"
+      },
+      "lineSeries": {
+        "type": "string",
+        "default": ""
+      },
+      "secondaryAxisSeries": {
+        "type": "string",
+        "default": ""
+      },
+      "legendPosition": {
+        "type": "string",
+        "default": "top"
+      },
+      "legendFontSize": {
+        "type": "number",
+        "default": 12
+      },
+      "seriesPalette": {
+        "type": "string",
+        "default": "splunk"
+      },
+      "customColors": {
+        "type": "string",
+        "default": ""
+      },
+      "comboBarPalette": {
+        "type": "string",
+        "default": "splunk"
+      },
+      "comboBarColors": {
+        "type": "string",
+        "default": ""
+      },
+      "comboLinePalette": {
+        "type": "string",
+        "default": "splunk"
+      },
+      "comboLineColors": {
+        "type": "string",
+        "default": ""
+      },
+      "grouping": {
+        "type": "string",
+        "default": "grouped"
+      },
+      "animationEnabled": {
+        "type": "boolean",
+        "default": true
+      },
+      "textColor": {
+        "type": "string",
+        "default": ""
+      },
+      "ignoreInternalFields": {
+        "type": "boolean",
+        "default": true
+      },
+      "maxXAxisLabels": {
+        "type": "number",
+        "default": 10
+      },
+      "yAxisMin": {
+        "type": "number"
+      },
+      "yAxisMax": {
+        "type": "number"
+      },
+      "rightYAxisMin": {
+        "type": "number"
+      },
+      "rightYAxisMax": {
+        "type": "number"
+      },
+      "lineWidth": {
+        "type": "number",
+        "default": 2
+      },
+      "lineTension": {
+        "type": "number",
+        "default": 0
+      },
+      "lineStyle": {
+        "type": "string",
+        "default": "solid"
+      },
+      "lineStyleSeries": {
+        "type": "string",
+        "default": ""
+      },
+      "showLinePoints": {
+        "type": "boolean",
+        "default": true
+      },
+      "tooltipBackgroundColor": {
+        "type": "string",
+        "default": ""
+      },
+      "tooltipTextColor": {
+        "type": "string",
+        "default": ""
+      },
+      "showXGuide": {
+        "type": "boolean",
+        "default": false
+      },
+      "showYGuide": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "editorConfig": [
+      {
+        "label": "Appearance",
+        "layout": [
+          [
+            {
+              "label": "Chart type",
+              "editor": "editor.select",
+              "option": "chartStyle",
+              "editorProps": {
+                "values": [
+                  { "label": "Vertical bar", "value": "bar" },
+                  { "label": "Horizontal bar", "value": "horizontalBar" },
+                  { "label": "Line", "value": "line" },
+                  { "label": "Area", "value": "area" },
+                  { "label": "Combo (bar and line)", "value": "combo" },
+                  { "label": "Radar", "value": "radar" }
+                ]
+              }
+            }
+          ],
+          [
+            {
+              "label": "Text color (empty uses theme default)",
+              "editor": "editor.color",
+              "option": "textColor"
+            }
+          ],
+          [
+            {
+              "label": "Legend",
+              "editor": "editor.select",
+              "option": "legendPosition",
+              "editorProps": {
+                "values": [
+                  { "label": "Top", "value": "top" },
+                  { "label": "Bottom", "value": "bottom" },
+                  { "label": "Left", "value": "left" },
+                  { "label": "Right", "value": "right" },
+                  { "label": "Hidden", "value": "none" }
+                ]
+              }
+            }
+          ],
+          [
+            {
+              "label": "Legend font size",
+              "editor": "editor.number",
+              "option": "legendFontSize"
+            }
+          ],
+          [
+            {
+              "label": "Series colors",
+              "editor": "editor.select",
+              "option": "seriesPalette",
+              "editorProps": {
+                "values": [
+                  { "label": "Splunk standard", "value": "splunk" },
+                  { "label": "Pastel", "value": "pastel" },
+                  { "label": "Cool (blue)", "value": "cool" },
+                  { "label": "Cyber (green)", "value": "cyber" },
+                  { "label": "Gray", "value": "gray" },
+                  { "label": "Custom", "value": "custom" }
+                ]
+              }
+            }
+          ],
+          [
+            {
+              "label": "Custom colors (hex, comma-separated)",
+              "editor": "editor.text",
+              "option": "customColors"
+            }
+          ],
+          [
+            {
+              "label": "Series grouping",
+              "editor": "editor.select",
+              "option": "grouping",
+              "editorProps": {
+                "values": [
+                  { "label": "Grouped", "value": "grouped" },
+                  { "label": "Stacked", "value": "stacked" },
+                  { "label": "100% stacked", "value": "stacked100" }
+                ]
+              }
+            }
+          ],
+          [
+            {
+              "label": "Animation",
+              "editor": "editor.checkbox",
+              "option": "animationEnabled"
+            }
+          ]
+        ]
+      },
+      {
+        "label": "Combo chart",
+        "layout": [
+          [
+            {
+              "label": "Line series (comma-separated; others are bars)",
+              "editor": "editor.text",
+              "option": "lineSeries"
+            }
+          ],
+          [
+            {
+              "label": "Right Y-axis series (comma-separated)",
+              "editor": "editor.text",
+              "option": "secondaryAxisSeries"
+            }
+          ],
+          [
+            {
+              "label": "Bar palette",
+              "editor": "editor.select",
+              "option": "comboBarPalette",
+              "editorProps": {
+                "values": [
+                  { "label": "Splunk standard", "value": "splunk" },
+                  { "label": "Pastel", "value": "pastel" },
+                  { "label": "Cool (blue)", "value": "cool" },
+                  { "label": "Cyber (green)", "value": "cyber" },
+                  { "label": "Gray", "value": "gray" },
+                  { "label": "Custom", "value": "custom" }
+                ]
+              }
+            },
+            {
+              "label": "Line palette",
+              "editor": "editor.select",
+              "option": "comboLinePalette",
+              "editorProps": {
+                "values": [
+                  { "label": "Splunk standard", "value": "splunk" },
+                  { "label": "Pastel", "value": "pastel" },
+                  { "label": "Cool (blue)", "value": "cool" },
+                  { "label": "Cyber (green)", "value": "cyber" },
+                  { "label": "Gray", "value": "gray" },
+                  { "label": "Custom", "value": "custom" }
+                ]
+              }
+            }
+          ],
+          [
+            {
+              "label": "Custom bar colors (hex, comma-separated)",
+              "editor": "editor.text",
+              "option": "comboBarColors"
+            }
+          ],
+          [
+            {
+              "label": "Custom line colors (hex, comma-separated)",
+              "editor": "editor.text",
+              "option": "comboLineColors"
+            }
+          ]
+        ]
+      },
+      {
+        "label": "Data and axes",
+        "layout": [
+          [
+            {
+              "label": "Ignore internal fields (except _time)",
+              "editor": "editor.checkbox",
+              "option": "ignoreInternalFields"
+            }
+          ],
+          [
+            {
+              "label": "Maximum X-axis labels",
+              "editor": "editor.number",
+              "option": "maxXAxisLabels"
+            }
+          ],
+          [
+            {
+              "label": "Primary value-axis minimum (empty = automatic)",
+              "editor": "editor.number",
+              "option": "yAxisMin"
+            },
+            {
+              "label": "Primary value-axis maximum (empty = automatic)",
+              "editor": "editor.number",
+              "option": "yAxisMax"
+            }
+          ]
+        ]
+      },
+      {
+        "label": "Line, area, combo, and radar charts",
+        "layout": [
+          [
+            {
+              "label": "Line width",
+              "editor": "editor.number",
+              "option": "lineWidth"
+            }
+          ],
+          [
+            {
+              "label": "Line tension (0 = straight, 1 = smooth)",
+              "editor": "editor.number",
+              "option": "lineTension"
+            }
+          ],
+          [
+            {
+              "label": "Line style",
+              "editor": "editor.select",
+              "option": "lineStyle",
+              "editorProps": {
+                "values": [
+                  { "label": "Solid", "value": "solid" },
+                  { "label": "Dashed", "value": "dashed" },
+                  { "label": "Dotted", "value": "dotted" },
+                  { "label": "Dash-dot", "value": "dashDot" }
+                ]
+              }
+            }
+          ],
+          [
+            {
+              "label": "Series to apply line style to (comma-separated; others solid)",
+              "editor": "editor.text",
+              "option": "lineStyleSeries"
+            }
+          ],
+          [
+            {
+              "label": "Show connecting points",
+              "editor": "editor.checkbox",
+              "option": "showLinePoints"
+            }
+          ]
+        ]
+      },
+      {
+        "label": "Radar chart",
+        "layout": [
+          [
+            {
+              "label": "Fill series areas",
+              "editor": "editor.checkbox",
+              "option": "radarFill"
+            }
+          ],
+          [
+            {
+              "label": "Radar minimum (empty = automatic)",
+              "editor": "editor.number",
+              "option": "radarMin"
+            },
+            {
+              "label": "Radar maximum (empty = automatic)",
+              "editor": "editor.number",
+              "option": "radarMax"
+            }
+          ]
+        ]
+      },
+      {
+        "label": "Combo chart right Y-axis",
+        "layout": [
+          [
+            {
+              "label": "Right Y-axis minimum (empty = automatic)",
+              "editor": "editor.number",
+              "option": "rightYAxisMin"
+            },
+            {
+              "label": "Right Y-axis maximum (empty = automatic)",
+              "editor": "editor.number",
+              "option": "rightYAxisMax"
+            }
+          ]
+        ]
+      },
+      {
+        "label": "Tooltip",
+        "layout": [
+          [
+            {
+              "label": "Background color",
+              "editor": "editor.color",
+              "option": "tooltipBackgroundColor"
+            },
+            {
+              "label": "Text color",
+              "editor": "editor.color",
+              "option": "tooltipTextColor"
+            }
+          ]
+        ]
+      },
+      {
+        "label": "Cursor guides",
+        "layout": [
+          [
+            {
+              "label": "Show X guide",
+              "editor": "editor.checkbox",
+              "option": "showXGuide"
+            },
+            {
+              "label": "Show Y guide",
+              "editor": "editor.checkbox",
+              "option": "showYGuide"
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

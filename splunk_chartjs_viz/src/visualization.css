@@ -1,0 +1,67 @@
+.viz-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    padding: 16px;
+    box-sizing: border-box;
+    font-family: var(--viz-fontFamily, 'Splunk Platform Sans', sans-serif);
+
+    &--empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+.viz-message {
+    text-align: center;
+    padding: 20px;
+    color: var(--viz-contentColorMuted, #818d99);
+    max-width: 360px;
+}
+
+.viz-chart {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.viz-legend-pagination {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    pointer-events: none;
+}
+
+.viz-legend-pagination--side {
+    flex-direction: row;
+}
+
+.viz-legend-pagination--horizontal {
+    flex-direction: row;
+}
+
+.viz-legend-pagination button {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 11px;
+    line-height: 16px;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.viz-legend-pagination button:disabled {
+    cursor: default;
+    opacity: 0.45;
+}
